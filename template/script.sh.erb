@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+# Clean environment for container X11/Xfce session
+export SEND_256_COLORS_TO_REMOTE=1
+export XDG_CACHE_HOME="$(mktemp -d)"
+export XDG_CONFIG_HOME="$(mktemp -d)"
+eval $(dbus-launch --sh-syntax)
+set -x
+# Start minimal window manager only (no panel/desktop/compositor needed for a single GUI demo)
+xfwm4 --compositor=off --sm-client-disable &
+xsetroot -solid "#1e293b"
+# Give xfwm4 a moment to claim the root window before mapping demo_gui
+sleep 1
+
+# Launch demo_gui in the foreground
+<%= session.staged_root %>/bin/demo_gui

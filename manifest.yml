@@ -1,0 +1,7 @@
+---
+name: Demo App vnc
+category: Interactive Apps
+subcategory: Demos
+role: batch_connect
+description: |
+  This app is a simple example of launching a GUI application (VMD, MATLAB, ParaView).
